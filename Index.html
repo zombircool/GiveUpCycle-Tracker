@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiveUpCycle | Road to 20K</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #101016;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 30px 15px;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+
+.container {
+    background: #191923;
+    border: 1px solid #333344;
+    border-radius: 24px;
+    padding: 35px 25px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 0 40px #a78bfa15;
+}
+
+h1 {
+    font-size: 26px;
+}
+
+.subtitle {
+    color: #9999ad;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.counter {
+    font-size: clamp(50px, 12vw, 85px);
+    font-weight: bold;
+    color: #a78bfa;
+    margin: 30px 0 5px;
+    text-shadow: 0 0 25px #a78bfa40;
+}
+
+.label {
+    color: #aaaabc;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.progress {
+    background: #30303d;
+    height: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 35px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7c3aed, #c4b5fd);
+    border-radius: 20px;
+    transition: width 1.5s ease;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: #b5a2ff;
+    font-size: 14px;
+}
+
+.remaining {
+    font-size: 35px;
+    font-weight: bold;
+    margin-top: 35px;
+}
+
+.footer {
+    border-top: 1px solid #333344;
+    margin-top: 35px;
+    padding-top: 20px;
+    color: #77778a;
+    font-size: 12px;
+    line-height: 2;
+}
+
+a {
+    color: #a78bfa;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>2.0GiveUpCycle</h1>
+    <div class="subtitle">THE ROAD TO 20K</div>
+
+    <div class="counter" id="losses">14,192</div>
+    <div class="label">TOTAL LOSSES</div>
+
+    <div class="progress">
+        <div class="progress-fill" id="bar"></div>
+    </div>
+
+    <div class="progress-info">
+        <span id="percentage">70.96%</span>
+        <span>20,000 Goal</span>
+    </div>
+
+    <div class="remaining" id="remaining">5,808</div>
+    <div class="label">LOSSES REMAINING</div>
+
+    <div class="footer">
+        #JPQL2UUPR<br>
+        <a href="https://royaleapi.com/player/JPQL2UUPR"
+           target="_blank" rel="noopener noreferrer">
+            View RoyaleAPI Profile
+        </a>
+        <br>
+        <span id="status">Last recorded: December 1, 2026</span>
+    </div>
+
+</div>
+
+<script>
+const goal = 20000;
+let losses = 14192;
+
+function updateCounter() {
+    const percentage = (losses / goal) * 100;
+
+    document.getElementById("losses").textContent =
+        losses.toLocaleString();
+
+    document.getElementById("remaining").textContent =
+        Math.max(0, goal - losses).toLocaleString();
+
+    document.getElementById("percentage").textContent =
+        percentage.toFixed(2) + "%";
+
+    document.getElementById("bar").style.width =
+        Math.min(percentage, 100) + "%";
+}
+
+updateCounter();
+</script>
+
+</body>
+</html>
