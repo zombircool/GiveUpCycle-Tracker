@@ -91,7 +91,7 @@ h1 {
     border-top: 1px solid #333344;
     margin-top: 35px;
     padding-top: 20px;
-    color: #77778a;
+    color: #9999ad;
     font-size: 12px;
     line-height: 2;
 }
@@ -110,7 +110,7 @@ a {
     <h1>2.0GiveUpCycle</h1>
     <div class="subtitle">THE ROAD TO 20K</div>
 
-    <div class="counter" id="losses">14,192</div>
+    <div class="counter" id="losses">14,241</div>
     <div class="label">TOTAL LOSSES</div>
 
     <div class="progress">
@@ -118,11 +118,11 @@ a {
     </div>
 
     <div class="progress-info">
-        <span id="percentage">70.96%</span>
+        <span id="percentage">71.21%</span>
         <span>20,000 Goal</span>
     </div>
 
-    <div class="remaining" id="remaining">5,808</div>
+    <div class="remaining" id="remaining">5,759</div>
     <div class="label">LOSSES REMAINING</div>
 
     <div class="footer">
@@ -132,37 +132,12 @@ a {
             View RoyaleAPI Profile
         </a>
         <br>
-        <span id="status">Last recorded: December 1, 2026</span>
+        <span id="status">Connecting to live statistics...</span>
+        <br>
+        Automatically refreshes every 5 minutes
     </div>
 
 </div>
-
-<script>
-const goal = 20000;
-let losses = 14192;
-
-function updateCounter() {
-    const percentage = (losses / goal) * 100;
-
-    document.getElementById("losses").textContent =
-        losses.toLocaleString();
-
-    document.getElementById("remaining").textContent =
-        Math.max(0, goal - losses).toLocaleString();
-
-    document.getElementById("percentage").textContent =
-        percentage.toFixed(2) + "%";
-
-    document.getElementById("bar").style.width =
-        Math.min(percentage, 100) + "%";
-}
-
-updateCounter();
-</script>
-
-</body>
-</html>
-
 
 <script>
 const goal = 20000;
@@ -199,7 +174,7 @@ async function fetchStats() {
 
         const data = await response.json();
 
-        if (!Number.isInteger(data.losses)) {
+        if (!Number.isInteger(data.losses) || data.losses < 0) {
             throw new Error("Invalid statistics");
         }
 
@@ -221,3 +196,7 @@ fetchStats();
 
 setInterval(fetchStats, 300000);
 </script>
+
+</body>
+</html>
+
