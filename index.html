@@ -126,6 +126,33 @@ a:hover {
     margin-top: 15px;
 }
 
+.music-section {
+    border-top: 1px solid #662222;
+    margin-top: 30px;
+    padding-top: 25px;
+}
+
+.music-title {
+    color: #ff4141;
+    font-size: 12px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.music-description {
+    font-size: 8px;
+    color: #ba9999;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.spotify-player {
+    width: 100%;
+    height: 152px;
+    border: none;
+    border-radius: 12px;
+}
+
 @keyframes stripes {
     from {
         background-position: 0 0;
@@ -209,6 +236,27 @@ a:hover {
         <br>
 
         AUTO REFRESH: 5 MINUTES
+
+    </div>
+
+    <div class="music-section">
+
+        <div class="music-title">
+            &#9835; SOUNDTRACK &#9835;
+        </div>
+
+        <div class="music-description">
+            PRESS PLAY TO LISTEN
+        </div>
+
+        <iframe
+            class="spotify-player"
+            title="GiveUpCycle Soundtrack"
+            src="https://open.spotify.com/embed/track/4Th8U7pLOfHBy9JoA0gYXT?utm_source=generator&theme=0"
+            allowfullscreen
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+        </iframe>
 
     </div>
 
