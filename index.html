@@ -4,102 +4,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>GiveUpCycle | Road to 20K</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
 <style>
+
 * {
     box-sizing: border-box;
 }
 
 body {
-    background: #101016;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
     margin: 0;
-    padding: 30px 15px;
     min-height: 100vh;
     display: grid;
     place-items: center;
+    padding: 30px 15px;
+    background: #100707;
+    color: white;
+    font-family: 'Press Start 2P', monospace;
 }
 
 .container {
-    background: #191923;
-    border: 1px solid #333344;
-    border-radius: 24px;
-    padding: 35px 25px;
     width: 100%;
-    max-width: 600px;
-    box-shadow: 0 0 40px #a78bfa15;
+    max-width: 650px;
+    padding: 40px 20px;
+    text-align: center;
+    background: #1c0c0c;
+    border: 2px solid #762525;
+    border-radius: 12px;
+    box-shadow: 0 0 35px #ff000020;
 }
 
 h1 {
-    font-size: 26px;
+    font-size: clamp(14px, 4vw, 24px);
+    line-height: 1.8;
+    margin: 0;
 }
 
 .subtitle {
-    color: #9999ad;
-    letter-spacing: 3px;
-    font-size: 13px;
+    color: #d88b8b;
+    font-size: 10px;
+    line-height: 2;
+    margin-top: 15px;
 }
 
 .counter {
-    font-size: clamp(50px, 12vw, 85px);
-    font-weight: bold;
-    color: #a78bfa;
-    margin: 30px 0 5px;
-    text-shadow: 0 0 25px #a78bfa40;
+    font-size: clamp(30px, 9vw, 65px);
+    color: #ff4141;
+    margin: 40px 0 20px;
+    animation: glow 2s infinite;
 }
 
 .label {
-    color: #aaaabc;
-    letter-spacing: 3px;
-    font-size: 13px;
+    font-size: 10px;
+    color: #e5aaaa;
+    line-height: 2;
 }
 
 .progress {
-    background: #30303d;
-    height: 20px;
-    border-radius: 20px;
-    overflow: hidden;
+    height: 26px;
+    background: #381919;
+    border: 2px solid #773333;
     margin-top: 35px;
+    overflow: hidden;
+    border-radius: 4px;
 }
 
 .progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #7c3aed, #c4b5fd);
-    border-radius: 20px;
+    background: repeating-linear-gradient(
+        135deg,
+        #ff4141 0px,
+        #ff4141 14px,
+        #a91b1b 14px,
+        #a91b1b 28px
+    );
+    background-size: 40px 40px;
+    animation: stripes 1s linear infinite;
     transition: width 1.5s ease;
+    box-shadow: 0 0 15px #ff3333;
 }
 
 .progress-info {
     display: flex;
     justify-content: space-between;
-    margin-top: 10px;
-    color: #b5a2ff;
-    font-size: 14px;
-}
-
-.remaining {
-    font-size: 35px;
-    font-weight: bold;
-    margin-top: 35px;
-}
-
-.footer {
-    border-top: 1px solid #333344;
-    margin-top: 35px;
-    padding-top: 20px;
-    color: #9999ad;
-    font-size: 12px;
+    gap: 10px;
+    color: #ff7777;
+    font-size: 9px;
+    margin-top: 15px;
     line-height: 2;
 }
 
+.remaining {
+    font-size: clamp(22px, 6vw, 35px);
+    margin: 40px 0 15px;
+}
+
+.footer {
+    border-top: 1px solid #662222;
+    margin-top: 35px;
+    padding-top: 25px;
+    font-size: 9px;
+    color: #ba9999;
+    line-height: 2.5;
+    overflow-wrap: anywhere;
+}
+
 a {
-    color: #a78bfa;
+    color: #ff6666;
     text-decoration: none;
 }
+
+a:hover {
+    color: white;
+}
+
+#status {
+    margin-top: 15px;
+}
+
+@keyframes stripes {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 40px 0;
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 8px #ff3333;
+    }
+    50% {
+        text-shadow: 0 0 25px #ff2222;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .counter,
+    .progress-fill {
+        animation: none;
+        transition: none;
+    }
+}
+
 </style>
 </head>
 
@@ -108,10 +160,18 @@ a {
 <div class="container">
 
     <h1>2.0GiveUpCycle</h1>
-    <div class="subtitle">THE ROAD TO 20K</div>
 
-    <div class="counter" id="losses">14,241</div>
-    <div class="label">TOTAL LOSSES</div>
+    <div class="subtitle">
+        THE ROAD TO 20K
+    </div>
+
+    <div class="counter" id="losses">
+        14,241
+    </div>
+
+    <div class="label">
+        TOTAL LOSSES
+    </div>
 
     <div class="progress">
         <div class="progress-fill" id="bar"></div>
@@ -119,27 +179,43 @@ a {
 
     <div class="progress-info">
         <span id="percentage">71.21%</span>
-        <span>20,000 Goal</span>
+        <span>20,000 GOAL</span>
     </div>
 
-    <div class="remaining" id="remaining">5,759</div>
-    <div class="label">LOSSES REMAINING</div>
+    <div class="remaining" id="remaining">
+        5,759
+    </div>
+
+    <div class="label">
+        LOSSES REMAINING
+    </div>
 
     <div class="footer">
-        #JPQL2UUPR<br>
+
+        PLAYER TAG: #JPQL2UUPR
+
+        <br><br>
+
         <a href="https://royaleapi.com/player/JPQL2UUPR"
-           target="_blank" rel="noopener noreferrer">
-            View RoyaleAPI Profile
+           target="_blank"
+           rel="noopener noreferrer">
+            VIEW ROYALEAPI PROFILE
         </a>
+
+        <div id="status">
+            CONNECTING TO LIVE STATISTICS...
+        </div>
+
         <br>
-        <span id="status">Connecting to live statistics...</span>
-        <br>
-        Automatically refreshes every 5 minutes
+
+        AUTO REFRESH: 5 MINUTES
+
     </div>
 
 </div>
 
 <script>
+
 const goal = 20000;
 let losses = 14241;
 
@@ -147,6 +223,7 @@ const apiURL =
     "https://giveupcycle-api.zombieiscool398.workers.dev";
 
 function updateCounter() {
+
     const percentage = (losses / goal) * 100;
 
     document.getElementById("losses").textContent =
@@ -160,10 +237,13 @@ function updateCounter() {
 
     document.getElementById("bar").style.width =
         Math.min(percentage, 100) + "%";
+
 }
 
 async function fetchStats() {
+
     try {
+
         const response = await fetch(apiURL, {
             cache: "no-store"
         });
@@ -179,24 +259,28 @@ async function fetchStats() {
         }
 
         losses = data.losses;
+
         updateCounter();
 
         document.getElementById("status").textContent =
-            "Last updated: " +
+            "LAST UPDATED: " +
             new Date(data.updated).toLocaleString();
 
     } catch (error) {
+
         document.getElementById("status").textContent =
-            "Connection unavailable - showing last known count";
+            "CONNECTION UNAVAILABLE - SHOWING LAST KNOWN COUNT";
+
     }
+
 }
 
 updateCounter();
 fetchStats();
 
 setInterval(fetchStats, 300000);
+
 </script>
 
 </body>
 </html>
-
