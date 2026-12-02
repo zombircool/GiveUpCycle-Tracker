@@ -162,3 +162,62 @@ updateCounter();
 
 </body>
 </html>
+
+
+<script>
+const goal = 20000;
+let losses = 14241;
+
+const apiURL =
+    "https://giveupcycle-api.zombieiscool398.workers.dev";
+
+function updateCounter() {
+    const percentage = (losses / goal) * 100;
+
+    document.getElementById("losses").textContent =
+        losses.toLocaleString();
+
+    document.getElementById("remaining").textContent =
+        Math.max(0, goal - losses).toLocaleString();
+
+    document.getElementById("percentage").textContent =
+        percentage.toFixed(2) + "%";
+
+    document.getElementById("bar").style.width =
+        Math.min(percentage, 100) + "%";
+}
+
+async function fetchStats() {
+    try {
+        const response = await fetch(apiURL, {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("API unavailable");
+        }
+
+        const data = await response.json();
+
+        if (!Number.isInteger(data.losses)) {
+            throw new Error("Invalid statistics");
+        }
+
+        losses = data.losses;
+        updateCounter();
+
+        document.getElementById("status").textContent =
+            "Last updated: " +
+            new Date(data.updated).toLocaleString();
+
+    } catch (error) {
+        document.getElementById("status").textContent =
+            "Connection unavailable - showing last known count";
+    }
+}
+
+updateCounter();
+fetchStats();
+
+setInterval(fetchStats, 300000);
+</script>
